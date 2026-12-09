@@ -5,6 +5,14 @@
   "generator": "auto-metadata-v0.6.2",
   "examples": [
     {
+      "path": "let_chain_equation_body.ail",
+      "status": "working",
+      "tags": ["let", "syntax"],
+      "description": "An = function body written as a chain of lets, one per line, ending in an expression (M-LET-CHAIN-EQUATION-BODY)",
+      "expected": {"stdout": "6\nsmall:6\nbig:16\n", "exit_code": 0},
+      "modules": ["std/io"]
+    },
+    {
       "path": "runnable/serve_api_a2a_message.ail",
       "status": "working",
       "tags": ["serve-api", "a2a", "gemini-enterprise"],
@@ -256,6 +264,57 @@
       "modules": [
         "std/io",
         "std/option"
+      ]
+    },
+    {
+      "path": "runnable/chess_perft.ail",
+      "status": "working",
+      "tags": [
+        "chess",
+        "search",
+        "bitwise"
+      ],
+      "description": "Count the 8,902 legal three-ply paths from the standard chess starting position.",
+      "modules": [
+        "std/result"
+      ],
+      "expected": {
+        "stdout": "Ok(8902)"
+      }
+    },
+    {
+      "path": "chess/cli.ail",
+      "status": "working",
+      "tags": [
+        "chess",
+        "search",
+        "bitwise",
+        "io"
+      ],
+      "description": "Play chess against a fixed-depth AILANG engine, or explore positions with legal move generation, search and perft.",
+      "modules": [
+        "std/io",
+        "std/list",
+        "std/option",
+        "std/result",
+        "std/string"
+      ]
+    },
+    {
+      "path": "chess/uci.ail",
+      "status": "working",
+      "tags": [
+        "chess",
+        "uci",
+        "io"
+      ],
+      "description": "The chess engine as a UCI engine for chess GUIs: uci, isready, position startpos|fen ... moves, go depth N, quit.",
+      "modules": [
+        "std/io",
+        "std/list",
+        "std/option",
+        "std/result",
+        "std/string"
       ]
     },
     {
@@ -2037,6 +2096,38 @@
         "m-smt-cross-module-functions"
       ],
       "description": "M-SMT-CROSS-MODULE-FUNCTIONS: library with double (inlineable) and sumTo (recursive, contract fallback)"
+    },
+    {
+      "path": "runnable/reexport_facade/main.ail",
+      "status": "working",
+      "tags": [
+        "modules",
+        "reexport",
+        "m-pkg-parallel-agents"
+      ],
+      "description": "M-PKG-PARALLEL-AGENTS C1: imports Shape only through a facade (export import); values built with the facade's constructors match the origin's",
+      "modules": ["std/io"]
+    },
+    {
+      "path": "runnable/reexport_facade/api.ail",
+      "status": "working",
+      "tags": [
+        "modules",
+        "reexport",
+        "m-pkg-parallel-agents"
+      ],
+      "description": "M-PKG-PARALLEL-AGENTS C1: a facade that re-exports reexport_facade/shapes, renaming one constructor (Square as Box)"
+    },
+    {
+      "path": "runnable/reexport_facade/shapes.ail",
+      "status": "working",
+      "tags": [
+        "modules",
+        "reexport",
+        "m-pkg-parallel-agents"
+      ],
+      "description": "M-PKG-PARALLEL-AGENTS C1: the module the facade re-exports; its contract and inline tests travel with the names",
+      "modules": ["std/io"]
     },
     {
       "path": "runnable/contracts/finance.ail",
@@ -4028,7 +4119,7 @@
       "tags": ["yaml", "json", "conversion", "anchors", "error-handling"],
       "description": "Convert YAML text to JSON text with yamlToJson, including merge keys and a malformed-input error, and compare with yaml decode",
       "modules": ["std/json", "std/list", "std/string", "std/yaml"],
-      "expected": {"stdout": "json: {\"name\":\"demo\",\"version\":2,\"enabled\":\"yes\",\"owner\":{\"team\":\"infra\"},\"ports\":[80,443]}\njson: {\"base\":{\"retries\":3,\"timeout\":30},\"prod\":{\"retries\":3,\"timeout\":60}}\nerror: yaml: yaml: line 1: did not find expected ',' or ']'\nkeys: region, zones\nsame value: true\nregion: Some(\"eu-west\")\n", "exit_code": 0}
+      "expected": {"stdout": "json: {\"name\":\"demo\",\"version\":2,\"enabled\":\"yes\",\"owner\":{\"team\":\"infra\"},\"ports\":[80,443]}\njson: {\"base\":{\"retries\":3,\"timeout\":30},\"prod\":{\"retries\":3,\"timeout\":60}}\nerror: yaml: line 1: did not find expected ',' or ']'\nkeys: region, zones\nsame value: true\nregion: Some(\"eu-west\")\n", "exit_code": 0}
     },
     {
       "path": "runnable/stdlib/yaml_encode_update.ail",
@@ -4037,6 +4128,14 @@
       "description": "Load a YAML manifest, bump a field and add a nested label via JObject edits, then encode it back to YAML",
       "modules": ["std/io", "std/json", "std/list", "std/yaml"],
       "expected": {"stdout": "--- updated manifest ---\n\"name\": \"web\"\n\"replicas\": 3\n\"labels\":\n  \"app\": \"web\"\n  \"tier\": \"frontend\"\n\"image\": \"nginx:1.27\"\nreplicas after round trip: Some(3)\n", "exit_code": 0}
+    },
+    {
+      "path": "runnable/stdlib/yaml_plain_encode.ail",
+      "status": "working",
+      "tags": ["yaml", "encoding", "diff-friendly", "roundtrip", "json"],
+      "description": "Edit one field of a hand-written YAML file and write it back with encodePlain so the diff is one line, compared with always-quoted encode",
+      "modules": ["std/io", "std/json", "std/list", "std/yaml"],
+      "expected": {"stdout": "unchanged on re-encode: true\n--- encodePlain ---\naccount: Tryg\nowner: Anna Berg\nenabled: \"true\"\nevidence:\n  - date: 2026-12-03\n    note: \"Renewal: signed\"\nstatus: closed\nround trip: true\n--- encode (always quoted) ---\n\"account\": \"Tryg\"\n\"owner\": \"Anna Berg\"\n\"enabled\": \"true\"\n\"evidence\":\n  - \"date\": \"2026-12-03\"\n    \"note\": \"Renewal: signed\"\n\"status\": \"closed\"\n", "exit_code": 0}
     },
     {
       "path": "runnable/stdlib/xml_children_walk.ail",
@@ -4476,9 +4575,18 @@
       "path": "runnable/pipe_operator.ail",
       "status": "working",
       "tags": ["pipe", "operators", "higher-order", "lists", "functional"],
-      "description": "Left-associative pipe operator (|>) chaining named unary functions and inline lambda stages",
+      "description": "Left-associative pipe operator (|>) chaining named unary functions, inline lambda stages, curried calls and the `_` multi-arg placeholder",
       "modules": ["std/list"],
-      "expected": {"stdout": "5 |> double |> addOne = 11\npositive doubled sum = 16\n", "exit_code": 0}
+      "expected": {"stdout": "5 |> double |> addOne = 11\npositive doubled sum = 16\n5 |> makeAdder(1) = 6\nplaceholder pipeline sum = 16\n", "exit_code": 0}
+    },
+    {
+      "path": "runnable/v1_dx_showcase.ail",
+      "status": "working",
+      "tags": ["showcase", "contracts", "effects", "budgets", "pipe", "result", "inline-tests"],
+      "description": "v1.0.0-rc.1 DX showcase: requires/ensures contracts, inline multi-arg tests, the `_` pipe placeholder, std/result.mapResult, and an `@limit` IO budget on a separate evaluator entry",
+      "modules": ["std/list", "std/option", "std/result", "std/string"],
+      "run_flags": ["--caps", "IO", "--entry", "main"],
+      "expected": {"stdout": "addBounded(2, 3) = 5\npositive doubled = [2, 6, 8]\ngood: ok [1, 2, 3]\nbad: error not an int: x\n", "exit_code": 0}
     },
     {
       "path": "runnable/list_combinators.ail",
@@ -4515,11 +4623,11 @@
     }
   ],
   "statistics": {
-    "total": 339,
-    "working": 331,
+    "total": 348,
+    "working": 340,
     "aspirational": 4,
     "broken": 4,
-    "coverage": 0.976401179941003,
+    "coverage": 0.9770114942528736,
     "experimental": 0
   },
   "milestones": {

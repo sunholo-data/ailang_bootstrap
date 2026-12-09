@@ -1,6 +1,6 @@
 # AILANG Builtins Reference
 
-> Auto-synced from AILANG v0.64.1. Run `ailang builtins list --by-module` for latest.
+> Auto-synced from AILANG v1.0.0. Run `ailang builtins list --by-module` for latest.
 
 ```
 # $builtin (28)
@@ -37,7 +37,7 @@
   _float_to_int                  [pure]
   _int_to_float                  [pure]
 
-# std/ai (20)
+# std/ai (21)
   _ai_call                       [ai]
   _ai_call_image                 [ai]
   _ai_call_image_base64          [ai]
@@ -51,6 +51,7 @@
   _ai_call_result                [ai]
   _ai_call_speech                [ai]
   _ai_call_stream                [ai]
+  _ai_embed                      [ai]
   _ai_step                       [ai]
   _ai_step_with_cache            [ai]
   _ai_step_with_stream           [ai]
@@ -490,8 +491,9 @@
   _xml_serialize                 [pure]
   _xml_serializeWithDecl         [pure]
 
-# std/yaml (2)
+# std/yaml (3)
   _yaml_encode                   [pure]
+  _yaml_plain_restyle            [pure]
   _yaml_to_json                  [pure]
 
 # std/zip (9)
