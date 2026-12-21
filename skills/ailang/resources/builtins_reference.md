@@ -1,6 +1,6 @@
 # AILANG Builtins Reference
 
-> Auto-synced from AILANG v1.0.2. Run `ailang builtins list --by-module` for latest.
+> Auto-synced from AILANG v1.3.0. Run `ailang builtins list --by-module` for latest.
 
 ```
 # $builtin (28)
@@ -37,11 +37,13 @@
   _float_to_int                  [pure]
   _int_to_float                  [pure]
 
-# std/ai (21)
+# std/ai (29)
   _ai_call                       [ai]
   _ai_call_image                 [ai]
   _ai_call_image_base64          [ai]
+  _ai_call_image_base64_result   [ai]
   _ai_call_image_base64_with_refs [ai]
+  _ai_call_image_base64_with_refs_result [ai]
   _ai_call_image_with_refs       [ai]
   _ai_call_json                  [ai]
   _ai_call_json_result           [ai]
@@ -50,21 +52,33 @@
   _ai_call_media_result          [ai]
   _ai_call_result                [ai]
   _ai_call_speech                [ai]
+  _ai_call_speech_with_usage     [ai]
   _ai_call_stream                [ai]
   _ai_embed                      [ai]
+  _ai_embed_batch                [ai]
   _ai_step                       [ai]
   _ai_step_with_cache            [ai]
+  _ai_step_with_options          [ai]
   _ai_step_with_stream           [ai]
+  _ai_step_with_stream_options   [ai]
+  _ai_step_with_stream_options_recorded [ai]
   _ai_step_with_stream_recorded  [ai]
+  _ai_step_with_usage            [ai]
   _ai_stream_call                [ai]
   _ollama_embed                  [io]
   _ollama_embed_media            [io]
 
-# std/array (24)
+# std/array (30)
   _array_accumulate              [pure]
   _array_append                  [pure]
   _array_decode_f32le            [pure]
+  _array_decode_f32le_strided    [pure]
   _array_decode_f64le            [pure]
+  _array_decode_f64le_strided    [pure]
+  _array_decode_i64le            [pure]
+  _array_decode_i64le_strided    [pure]
+  _array_decode_u32le            [pure]
+  _array_decode_u32le_strided    [pure]
   _array_empty                   [pure]
   _array_encode_f32le            [pure]
   _array_encode_f64le            [pure]
@@ -95,7 +109,7 @@
   _audio_wav_header              [pure]
   _audio_wav_header_checked      [pure]
 
-# std/bytes (15)
+# std/bytes (16)
   _bytes_byte_at                 [pure]
   _bytes_concat                  [pure]
   _bytes_concat_list             [pure]
@@ -109,6 +123,7 @@
   _bytes_slice                   [pure]
   _bytes_to_base64               [pure]
   _bytes_to_base64url            [pure]
+  _bytes_to_hex                  [pure]
   _bytes_to_ints                 [pure]
   _bytes_to_string               [pure]
 
@@ -124,12 +139,15 @@
   _msg_send_result               [msg]
   _msg_subscribe                 [msg]
 
-# std/crypto (5)
+# std/crypto (8)
   _crypto_constanttimeequal      [pure]
   _crypto_hmacsha256             [pure]
+  _crypto_hmacsha256bytes        [pure]
+  _crypto_rsa_verify_jwk         [pure]
   _crypto_rsa_verify_pkcs1v15    [pure]
   _crypto_sha256bytes            [pure]
   _crypto_sha256hex              [pure]
+  _crypto_sha256raw              [pure]
 
 # std/datetime (10)
   _dt_add                        [pure]
@@ -160,7 +178,9 @@
   _dom_apply_patch_result        [dom]
   _dom_subscribe                 [dom]
 
-# std/embedding (8)
+# std/embedding (10)
+  _ollama_embed_media_result     [io]
+  _ollama_embed_result           [io]
   _vec_add                       [pure]
   _vec_axpy                      [pure]
   _vec_decode_f32le              [pure]
@@ -253,26 +273,34 @@
   _map_to_list                   [pure]
   _map_values                    [pure]
 
-# std/math (39)
+# std/math (47)
   _math_E                        [pure]
   _math_PI                       [pure]
   _math_abs_Float                [pure]
   _math_abs_Int                  [pure]
   _math_acos                     [pure]
+  _math_acosh                    [pure]
   _math_asin                     [pure]
+  _math_asinh                    [pure]
   _math_atan                     [pure]
   _math_atan2                    [pure]
+  _math_atanh                    [pure]
   _math_ceil                     [pure]
   _math_cos                      [pure]
+  _math_cosh                     [pure]
   _math_exp                      [pure]
+  _math_expm1                    [pure]
   _math_floor                    [pure]
   _math_log                      [pure]
   _math_log10                    [pure]
+  _math_log1p                    [pure]
   _math_pow                      [pure]
   _math_round                    [pure]
   _math_sin                      [pure]
+  _math_sinh                     [pure]
   _math_sqrt                     [pure]
   _math_tan                      [pure]
+  _math_tanh                     [pure]
   add_Float                      [pure]
   add_Int                        [pure]
   bitwiseAnd_Int                 [pure]
@@ -294,9 +322,11 @@
   sub_Float                      [pure]
   sub_Int                        [pure]
 
-# std/net (6)
+# std/net (8)
   _net_httpRequest               [net]
   _net_httpRequestBytes          [net]
+  _net_httpRequestBytesWith      [net]
+  _net_httpRequestWith           [net]
   _net_url_encode                [pure]
   _net_url_encode_form           [pure]
   _net_url_parse                 [pure]
@@ -332,12 +362,14 @@
   not_Bool                       [pure]
   or_Bool                        [pure]
 
-# std/process (6)
+# std/process (8)
   _process_cancel                [process]
   _process_close_stdin           [process]
   _process_exec                  [process]
+  _process_exec_with             [process]
   _process_spawn_process         [process]
   _process_spawn_result          [process]
+  _process_timeout_ns            [process]
   _process_write_stdin           [process]
 
 # std/rand (5)
@@ -382,18 +414,23 @@
   _hamming_distance              [pure]
   _simhash                       [pure]
 
-# std/stream (15)
+# std/stream (20)
   _stream_async_exec_process     [stream]
+  _stream_async_exec_process_lines [stream]
+  _stream_async_exec_process_stream [stream]
   _stream_async_read_stdin_lines [stream]
   _stream_cancel_process_source  [stream]
   _stream_close                  [stream]
   _stream_connect                [stream]
+  _stream_httpStreamPost         [stream]
   _stream_ndjson_post            [stream]
   _stream_onEvent                [stream]
   _stream_runEventLoop           [stream]
   _stream_select_events          [stream]
+  _stream_select_events_with     [stream]
   _stream_send                   [stream]
   _stream_source_of_conn         [stream]
+  _stream_sseResponse            [stream]
   _stream_sse_connect            [stream]
   _stream_sse_post               [stream]
   _stream_status                 [stream]
@@ -402,7 +439,7 @@
 # std/stream/bridge (1)
   _stream_bridge                 [stream]
 
-# std/string (33)
+# std/string (34)
   _show_preview                  [pure]
   _str_charAt                    [pure]
   _str_charCode                  [pure]
@@ -415,6 +452,7 @@
   _str_foldChars                 [pure]
   _str_foldSlices                [pure]
   _str_formatFixed               [pure]
+  _str_fromCharCode              [pure]
   _str_join                      [pure]
   _str_len                       [pure]
   _str_lower                     [pure]
