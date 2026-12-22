@@ -1,6 +1,6 @@
 {
   "name": "ailang",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "AILANG - A deterministic programming language designed for AI code synthesis and reasoning",
   "author": {
     "name": "Holosun ApS"
