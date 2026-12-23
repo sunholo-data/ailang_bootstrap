@@ -1,6 +1,6 @@
 # AILANG Builtins Reference
 
-> Auto-synced from AILANG v1.4.0. Run `ailang builtins list --by-module` for latest.
+> Auto-synced from AILANG v1.5.0. Run `ailang builtins list --by-module` for latest.
 
 ```
 # $builtin (28)
@@ -261,9 +261,10 @@
   ::                             [pure]
   concat_List                    [pure]
 
-# std/map (10)
+# std/map (11)
   _map_empty                     [pure]
   _map_from_list                 [pure]
+  _map_from_list_with            [pure]
   _map_insert                    [pure]
   _map_keys                      [pure]
   _map_lookup                    [pure]
