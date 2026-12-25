@@ -1,6 +1,6 @@
 # AILANG Builtins Reference
 
-> Auto-synced from AILANG v1.5.0. Run `ailang builtins list --by-module` for latest.
+> Auto-synced from AILANG v1.6.3. Run `ailang builtins list --by-module` for latest.
 
 ```
 # $builtin (28)
@@ -535,15 +535,20 @@
   _yaml_plain_restyle            [pure]
   _yaml_to_json                  [pure]
 
-# std/zip (9)
+# std/zip (14)
   _zip_buildArchive              [pure]
   _zip_buildArchiveWithBytes     [pure]
   _zip_createArchive             [fs]
   _zip_createArchiveWithBytes    [fs]
   _zip_listEntries               [fs]
+  _zip_listEntriesBytes          [pure]
   _zip_readEntry                 [fs]
   _zip_readEntryBytes            [fs]
+  _zip_readEntryBytesFrom        [pure]
+  _zip_readEntryFrom             [pure]
   _zip_xml_scanFold              [fs]
+  _zip_xml_scanFoldFrom          [pure]
   _zip_xml_scanFoldStep          [fs]
+  _zip_xml_scanFoldStepFrom      [pure]
 
 ```
