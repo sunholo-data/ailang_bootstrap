@@ -1,6 +1,6 @@
 # AILANG Builtins Reference
 
-> Auto-synced from AILANG v1.6.3. Run `ailang builtins list --by-module` for latest.
+> Auto-synced from AILANG v1.6.4. Run `ailang builtins list --by-module` for latest.
 
 ```
 # $builtin (28)
