@@ -1,6 +1,6 @@
 # AILANG Builtins Reference
 
-> Auto-synced from AILANG v1.6.4. Run `ailang builtins list --by-module` for latest.
+> Auto-synced from AILANG v1.9.0. Run `ailang builtins list --by-module` for latest.
 
 ```
 # $builtin (28)
@@ -68,7 +68,12 @@
   _ollama_embed                  [io]
   _ollama_embed_media            [io]
 
-# std/array (30)
+# std/ai/transport (3)
+  _ai_transport_post_json        [ai]
+  _ai_transport_post_sse_fold    [ai]
+  _ai_transport_report_usage     [ai]
+
+# std/array (39)
   _array_accumulate              [pure]
   _array_append                  [pure]
   _array_decode_f32le            [pure]
@@ -82,20 +87,29 @@
   _array_empty                   [pure]
   _array_encode_f32le            [pure]
   _array_encode_f64le            [pure]
+  _array_encode_i64le            [pure]
+  _array_encode_u32le            [pure]
   _array_f_add                   [pure]
   _array_f_argmax                [pure]
   _array_f_axpy                  [pure]
   _array_f_dot                   [pure]
+  _array_f_matmul                [pure]
+  _array_f_matvec                [pure]
   _array_f_mul                   [pure]
   _array_f_scale                 [pure]
   _array_f_sub                   [pure]
   _array_f_sum                   [pure]
+  _array_filter                  [pure]
+  _array_foldl                   [pure]
   _array_from_list               [pure]
   _array_get                     [pure]
   _array_length                  [pure]
   _array_make                    [pure]
+  _array_map                     [pure]
   _array_scatter_add             [pure]
   _array_set                     [pure]
+  _array_slice                   [pure]
+  _array_sortBy                  [pure]
   _array_to_list                 [pure]
   _array_unsafe_get              [pure]
   _array_update_many             [pure]
@@ -109,23 +123,49 @@
   _audio_wav_header              [pure]
   _audio_wav_header_checked      [pure]
 
-# std/bytes (16)
+# std/bytes (42)
   _bytes_byte_at                 [pure]
   _bytes_concat                  [pure]
   _bytes_concat_list             [pure]
   _bytes_filename                [pure]
   _bytes_from_base64             [pure]
   _bytes_from_base64url          [pure]
+  _bytes_from_hex                [pure]
   _bytes_from_ints               [pure]
   _bytes_from_string             [pure]
   _bytes_length                  [pure]
   _bytes_mime_type               [pure]
+  _bytes_read_f32be              [pure]
+  _bytes_read_f32le              [pure]
+  _bytes_read_f64be              [pure]
+  _bytes_read_f64le              [pure]
+  _bytes_read_i32be              [pure]
+  _bytes_read_i32le              [pure]
+  _bytes_read_i64be              [pure]
+  _bytes_read_i64le              [pure]
+  _bytes_read_u16be              [pure]
+  _bytes_read_u16le              [pure]
+  _bytes_read_u32be              [pure]
+  _bytes_read_u32le              [pure]
   _bytes_slice                   [pure]
   _bytes_to_base64               [pure]
   _bytes_to_base64url            [pure]
   _bytes_to_hex                  [pure]
   _bytes_to_ints                 [pure]
   _bytes_to_string               [pure]
+  _bytes_to_string_checked       [pure]
+  _bytes_write_f32be             [pure]
+  _bytes_write_f32le             [pure]
+  _bytes_write_f64be             [pure]
+  _bytes_write_f64le             [pure]
+  _bytes_write_i32be             [pure]
+  _bytes_write_i32le             [pure]
+  _bytes_write_i64be             [pure]
+  _bytes_write_i64le             [pure]
+  _bytes_write_u16be             [pure]
+  _bytes_write_u16le             [pure]
+  _bytes_write_u32be             [pure]
+  _bytes_write_u32le             [pure]
 
 # std/clock (2)
   _clock_now                     [clock]
@@ -139,37 +179,59 @@
   _msg_send_result               [msg]
   _msg_subscribe                 [msg]
 
-# std/crypto (8)
+# std/crypto (19)
+  _crypto_aes_gcm_decrypt        [pure]
+  _crypto_aes_gcm_encrypt        [pure]
   _crypto_constanttimeequal      [pure]
+  _crypto_ed25519_from_seed      [pure]
+  _crypto_ed25519_sign           [pure]
+  _crypto_ed25519_verify         [pure]
+  _crypto_hkdf_sha256            [pure]
   _crypto_hmacsha256             [pure]
   _crypto_hmacsha256bytes        [pure]
+  _crypto_hmacsha512             [pure]
+  _crypto_hmacsha512bytes        [pure]
+  _crypto_pbkdf2_sha256          [pure]
   _crypto_rsa_verify_jwk         [pure]
   _crypto_rsa_verify_pkcs1v15    [pure]
   _crypto_sha256bytes            [pure]
   _crypto_sha256hex              [pure]
   _crypto_sha256raw              [pure]
+  _crypto_sha512bytes            [pure]
+  _crypto_sha512hex              [pure]
 
-# std/datetime (10)
+# std/datetime (17)
   _dt_add                        [pure]
   _dt_diffDays                   [pure]
   _dt_formatISODate              [pure]
+  _dt_formatInTimezone           [pure]
   _dt_formatMonthShort           [pure]
   _dt_formatRFC3339              [pure]
   _dt_formatWeekdayFull          [pure]
+  _dt_formatWith                 [pure]
+  _dt_localComponentsInTz        [pure]
   _dt_make                       [pure]
+  _dt_parseFormat                [pure]
   _dt_parseISODate               [pure]
+  _dt_parseInTimezone            [pure]
   _dt_parseRFC3339               [pure]
   _dt_parts                      [pure]
+  _dt_tzAbbrev                   [pure]
+  _dt_tzOffsetMs                 [pure]
 
 # std/debug (2)
   _debug_check                   [debug]
   _debug_log                     [debug]
 
-# std/deflate (4)
+# std/deflate (8)
+  _deflate_compress_bytes        [pure]
+  _deflate_decompress_bytes      [pure]
   _deflate_deflate               [pure]
   _deflate_deflateZlib           [pure]
   _deflate_inflate               [pure]
   _deflate_inflateZlib           [pure]
+  _deflate_zlib_compress_bytes   [pure]
+  _deflate_zlib_decompress_bytes [pure]
 
 # std/dom (5)
   _dom_apply_batch               [dom]
@@ -196,11 +258,16 @@
   _env_getPid                    [env]
   _env_hasEnv                    [env]
 
-# std/fs (24)
+# std/fs (31)
   _fs_appendFile                 [fs]
   _fs_appendFileBytes            [fs]
   _fs_appendFileResult           [fs]
+  _fs_copyFile                   [fs]
+  _fs_createTemp                 [fs]
   _fs_exists                     [fs]
+  _fs_foldChunksStep             [fs]
+  _fs_foldLinesStep              [fs]
+  _fs_glob                       [fs]
   _fs_isDir                      [fs]
   _fs_isFile                     [fs]
   _fs_listDir                    [fs]
@@ -217,6 +284,8 @@
   _fs_removeFileResult           [fs]
   _fs_rename                     [fs]
   _fs_renameResult               [fs]
+  _fs_stat                       [fs]
+  _fs_tempDir                    [fs]
   _fs_writeFile                  [fs]
   _fs_writeFileBytes             [fs]
   _fs_writeFileBytesResult       [fs]
@@ -227,10 +296,12 @@
   _game_frame_count              [clock]
   _game_total_time               [clock]
 
-# std/gzip (3)
+# std/gzip (5)
   _gzip_compress                 [pure]
+  _gzip_compress_bytes           [pure]
   _gzip_decompress               [pure]
   _gzip_decompressFile           [fs]
+  _gzip_decompress_bytes         [pure]
 
 # std/html (2)
   _html_parse                    [pure]
@@ -251,9 +322,10 @@
   _io_readLineOpt                [io]
   _io_writeBytes                 [io]
 
-# std/json (4)
+# std/json (5)
   _json_decode                   [pure]
   _json_decode_float_array       [pure]
+  _json_decode_strict            [pure]
   _json_encode                   [pure]
   _json_repair                   [pure]
 
@@ -274,7 +346,7 @@
   _map_to_list                   [pure]
   _map_values                    [pure]
 
-# std/math (47)
+# std/math (56)
   _math_E                        [pure]
   _math_PI                       [pure]
   _math_abs_Float                [pure]
@@ -286,15 +358,24 @@
   _math_atan                     [pure]
   _math_atan2                    [pure]
   _math_atanh                    [pure]
+  _math_cbrt                     [pure]
   _math_ceil                     [pure]
+  _math_copysign                 [pure]
   _math_cos                      [pure]
   _math_cosh                     [pure]
+  _math_erf                      [pure]
+  _math_erfc                     [pure]
   _math_exp                      [pure]
   _math_expm1                    [pure]
   _math_floor                    [pure]
+  _math_hypot                    [pure]
+  _math_isFinite                 [pure]
+  _math_isInf                    [pure]
+  _math_lgamma                   [pure]
   _math_log                      [pure]
   _math_log10                    [pure]
   _math_log1p                    [pure]
+  _math_log2                     [pure]
   _math_pow                      [pure]
   _math_round                    [pure]
   _math_sin                      [pure]
@@ -373,8 +454,9 @@
   _process_timeout_ns            [process]
   _process_write_stdin           [process]
 
-# std/rand (5)
+# std/rand (6)
   _rand_bool                     [rand]
+  _rand_bytes                    [rand]
   _rand_float                    [rand]
   _rand_int                      [rand]
   _rand_seed                     [rand]
@@ -415,7 +497,7 @@
   _hamming_distance              [pure]
   _simhash                       [pure]
 
-# std/stream (20)
+# std/stream (21)
   _stream_async_exec_process     [stream]
   _stream_async_exec_process_lines [stream]
   _stream_async_exec_process_stream [stream]
@@ -428,6 +510,7 @@
   _stream_onEvent                [stream]
   _stream_runEventLoop           [stream]
   _stream_select_events          [stream]
+  _stream_select_events_fold     [stream]
   _stream_select_events_with     [stream]
   _stream_send                   [stream]
   _stream_source_of_conn         [stream]
@@ -535,17 +618,20 @@
   _yaml_plain_restyle            [pure]
   _yaml_to_json                  [pure]
 
-# std/zip (14)
+# std/zip (17)
   _zip_buildArchive              [pure]
   _zip_buildArchiveWithBytes     [pure]
   _zip_createArchive             [fs]
   _zip_createArchiveWithBytes    [fs]
+  _zip_create_archive_bytes      [pure]
   _zip_listEntries               [fs]
   _zip_listEntriesBytes          [pure]
+  _zip_list_entries_from_bytes   [pure]
   _zip_readEntry                 [fs]
   _zip_readEntryBytes            [fs]
   _zip_readEntryBytesFrom        [pure]
   _zip_readEntryFrom             [pure]
+  _zip_read_entry_from_bytes     [pure]
   _zip_xml_scanFold              [fs]
   _zip_xml_scanFoldFrom          [pure]
   _zip_xml_scanFoldStep          [fs]
